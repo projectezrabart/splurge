@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Splurge Game</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f0f8ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      display: flex;
+      justify-content: space-between;
+      width: 90%;
+      max-width: 800px;
+      margin-bottom: 40px;
+    }
+    .card {
+      flex: 1;
+      border: 3px solid #222;
+      border-radius: 15px;
+      padding: 30px;
+      margin: 10px;
+      background-color: #ffffff;
+      box-shadow: 4px 4px 15px rgba(0,0,0,0.2);
+      font-size: 1.5em;
+      text-align: center;
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    button {
+      padding: 20px 40px;
+      font-size: 1.5em;
+      border: none;
+      border-radius: 10px;
+      background-color: #007acc;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #005fa3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div id="promptCard" class="card">?</div>
+    <div id="ruleCard" class="card">?</div>
+  </div>
+
+  <button onclick="drawCards()">Draw</button>
+
+  <script>
+    const prompts = [
+      "A boy's name", "A girl's name", "A famous actor", "A historical figure", "A cartoon character",
+      "A superhero", "A villain", "A biblical name", "A Disney character", "A musician or band",
+      "A city in Europe", "A city in the USA", "A country", "A mountain", "A river", "A lake",
+      "A beach", "A tourist attraction", "A capital city", "A place in New Zealand",
+      "A household item", "Something you wear", "A piece of furniture", "A kitchen item", "A tool",
+      "A musical instrument", "A mode of transport", "A weapon", "A toy", "A type of clothing",
+      "A fruit", "A vegetable", "A dessert", "A type of bread", "A drink", "A spice or herb",
+      "A fast food item", "A dairy product", "A candy or sweet", "A type of soup",
+      "A mammal", "A bird", "A sea creature", "A reptile", "An insect", "A pet", "A wild animal",
+      "A tree", "A flower", "A weather event", "A movie", "A TV show", "A book title", "A magazine",
+      "A video game", "A famous painting", "A song title", "A podcast", "A sport", "A board game",
+      "A job you can have", "A job that involves travel", "A job kids want to be when they grow up",
+      "A medical profession", "A trade job", "A dangerous job", "A job at a school",
+      "A creative profession", "A job that requires a uniform", "A job you do outdoors",
+      "A hobby", "A school subject", "A chore", "Something found in a backpack",
+      "Something you see at a supermarket", "Something in a bathroom", "Something in your car",
+      "Something that uses electricity", "Something in your wallet or purse", "Something that smells good",
+      "A color", "A shape", "A number", "A holiday", "A famous landmark", "A type of dance",
+      "A type of vehicle", "A type of hat", "A board game", "A party theme", "A word with double letters",
+      "A word with only one syllable", "A brand name", "A type of cheese", "A phobia", "A type of pasta",
+      "A slang word", "A superhero power", "A famous ship or boat", "Something that makes noise"
+    ];
+
+    const rules = [
+      "Begins with the letter",
+      "Ends with the letter",
+      "Contains the letter",
+      "Doesn't contain the letter"
+    ];
+
+    function getRandomItem(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function getRandomLetter() {
+      const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      return letters[Math.floor(Math.random() * letters.length)];
+    }
+
+    function drawCards() {
+      const prompt = getRandomItem(prompts);
+      const rule = getRandomItem(rules);
+      const letter = getRandomLetter();
+
+      document.getElementById("promptCard").innerText = prompt;
+      document.getElementById("ruleCard").innerText = `${rule} "${letter}"`;
+    }
+  </script>
+
+</body>
+</html>
