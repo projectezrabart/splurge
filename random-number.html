@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Number</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f0f8ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      margin-bottom: 30px;
+      font-size: 2em;
+    }
+    .range {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      font-size: 1.3em;
+    }
+    .range input {
+      width: 90px;
+      padding: 10px;
+      font-size: 1em;
+      border: 2px solid #222;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .result {
+      border: 3px solid #222;
+      border-radius: 15px;
+      padding: 40px 60px;
+      background-color: #ffffff;
+      box-shadow: 4px 4px 15px rgba(0,0,0,0.2);
+      font-size: 4em;
+      font-weight: bold;
+      min-width: 200px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    button {
+      padding: 20px 40px;
+      font-size: 1.5em;
+      border: none;
+      border-radius: 10px;
+      background-color: #007acc;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #005fa3;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Random Number</h1>
+
+  <div class="range">
+    <label>Min</label>
+    <input type="number" id="minVal" value="1">
+    <label>Max</label>
+    <input type="number" id="maxVal" value="100">
+  </div>
+
+  <div class="result" id="result">?</div>
+
+  <button onclick="generate()">Generate</button>
+
+  <script>
+    function generate() {
+      const min = parseInt(document.getElementById("minVal").value);
+      const max = parseInt(document.getElementById("maxVal").value);
+      if (isNaN(min) || isNaN(max) || min > max) {
+        document.getElementById("result").innerText = "!";
+        return;
+      }
+      const num = Math.floor(Math.random() * (max - min + 1)) + min;
+      document.getElementById("result").innerText = num;
+    }
+  </script>
+
+</body>
+</html>
